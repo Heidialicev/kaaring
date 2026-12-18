@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beboerkåringen 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#1a0d12);--ink:light-dark(#2a1418,#f6ece6);--soft:light-dark(#6b5457,#c9b3b0);--card:light-dark(#fff,#26151b);--line:light-dark(#ead9d0,#3f2730);--berry:#6d1830;--berry2:light-dark(#6d1830,#e0718a);--gold:#f0b43c;--field:light-dark(#fff,#1d1015)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+header{background:var(--berry);color:#fbeee6;padding:40px 16px 0}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font-size:clamp(36px,6vw,56px);margin-bottom:14px}
+.lead{font-size:18px;max-width:34em;margin:0 0 28px;color:#f3d9cf}
+.when{margin:-12px 0 28px;padding:12px 16px;background:#4f0f22;border-left:5px solid var(--gold);border-radius:8px;max-width:34em;color:#fbeee6}
+.hero svg{width:100%;height:auto;display:block}
+.status{background:var(--gold);color:#2a1418;padding:14px 16px;text-align:center;font-weight:600}
+.status.bad{background:#4f0f22;color:#fbeee6}
+main{padding:40px 16px 64px}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:32px}
+.rules h2{font-size:24px;margin-bottom:8px}
+.rules ul{margin:0;padding-left:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.medal{display:flex;align-items:center;gap:12px}
+.medal span{width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font:20px "Young Serif",serif;color:var(--berry);flex:none;box-shadow:inset 0 0 0 4px #f7cf74}
+.card h3{font-size:26px;color:var(--berry2)}
+.card p{margin:0;color:var(--soft)}
+.card ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+label{font-weight:600;font-size:15px;margin-top:4px}
+input[type=text],textarea{width:100%;font:16px Figtree,sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.confirm{display:flex;gap:12px;align-items:flex-start;margin:28px 0 18px;font-weight:600}
+.confirm input{width:24px;height:24px;flex:none;accent-color:var(--berry)}
+button{font:700 17px Figtree,sans-serif;background:var(--berry);color:#fff;border:0;border-radius:999px;padding:14px 32px;min-height:48px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+#msg{margin-top:14px;font-weight:600;min-height:1.5em}
+.thanks{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:32px;text-align:center}
+.thanks h2{font-size:34px;color:var(--berry2);margin-bottom:10px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{max-width:420px;margin:0 auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div>
+      <h1>Beboerkåringen 2026</h1>
+      <p class="lead">Hvem har gjort året bedre for oss som bor her? Stem frem årets nabo, årets ildsjel og årets smil.</p>
+      <p class="when"><strong>Vinnerne avsløres på gløgg- og pepperkakesamlingen lørdag 19. desember kl. 18.00.</strong> Du kan stemme helt frem til kl. 18.00.</p>
+    </div>
+    <svg viewBox="0 0 420 230" role="img" aria-label="Tre medaljer, én for hver kåring">
+      <g fill="none" stroke-width="16">
+        <path d="M95 0 L120 110" stroke="#c94a63"/><path d="M155 0 L130 110" stroke="#e7d3c7"/>
+        <path d="M185 0 L210 95" stroke="#c94a63"/><path d="M245 0 L220 95" stroke="#e7d3c7"/>
+        <path d="M275 0 L300 110" stroke="#c94a63"/><path d="M335 0 L310 110" stroke="#e7d3c7"/>
+      </g>
+      <g font-family="Young Serif, serif" text-anchor="middle">
+        <circle cx="125" cy="150" r="48" fill="#f0b43c" stroke="#f7cf74" stroke-width="6"/>
+        <text x="125" y="160" font-size="28" fill="#6d1830">Nabo</text>
+        <circle cx="215" cy="140" r="56" fill="#f0b43c" stroke="#f7cf74" stroke-width="6"/>
+        <text x="215" y="150" font-size="26" fill="#6d1830">Ildsjel</text>
+        <circle cx="305" cy="150" r="48" fill="#f0b43c" stroke="#f7cf74" stroke-width="6"/>
+        <text x="305" y="160" font-size="28" fill="#6d1830">Smil</text>
+      </g>
+      <text x="215" y="224" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#f3d9cf">2026</text>
+    </svg>
+  </div>
+</header>
+<div class="status" id="status">Avstemningen er åpen. Stem nedenfor!</div>
+
+<main class="wrap">
+  <section class="rules">
+    <h2>Slik stemmer du</h2>
+    <ul>
+      <li>Skriv navnet på beboeren du vil stemme på i hver kåring. Du kan hoppe over en kåring.</li>
+      <li>Du kan stemme på samme person i flere kåringer.</li>
+      <li>Du kan ikke stemme på deg selv.</li>
+      <li>Styremedlemmer kan ikke stemmes på, men de kan selv stemme.</li>
+      <li>Skriv gjerne en kort begrunnelse. Den kan bli lest opp når vinnerne kåres.</li>
+      <li>Du kan stemme én gang per PC eller telefon.</li>
+    </ul>
+  </section>
+
+  <form id="form">
+    <div class="cards" id="cards"></div>
+    <label class="confirm"><input type="checkbox" id="ok"> Jeg bekrefter at jeg ikke stemmer på meg selv eller på noen i styret.</label>
+    <button type="submit" id="send" disabled>Send stemmen min</button>
+    <div id="msg" role="status"></div>
+  </form>
+</main>
+
+<script>
+{
+// Lim inn nettadressen til Google-skriptet her (se OPPSETT.md):
+const SKRIPT_URL="LIM_INN_ADRESSEN_HER";
+const CLOSE=new Date("2026-12-19T18:00:00+01:00");
+
+const CATS=[
+  {id:"nabo",n:"1",t:"Årets nabo",d:"Til en beboer som gjør det godt å bo her.",c:["Hilser, slår av en prat og får folk til å føle seg sett","Tar hensyn og viser omtanke for dem rundt seg","Stiller opp med en tjeneste, låner ut ting eller tar imot pakker","Bidrar til et trygt og hyggelig bomiljø"]},
+  {id:"ildsjel",n:"2",t:"Årets ildsjel",d:"Til en beboer som har lagt ned ekstra innsats for fellesskapet i 2026.",c:["Har tatt initiativ til arrangementer, dugnader eller sosiale treff","Har engasjert seg i komiteer, grupper eller andre fellesoppgaver","Har gått foran og fått andre med seg","Har gjort en forskjell for stedet vi bor på, stort eller smått"]},
+  {id:"smil",n:"3",t:"Årets smil",d:"Til en beboer som sprer glede i hverdagen.",c:["Har alltid et smil eller et blidt ord på lur","Får deg i godt humør når du møter dem i trappa eller i gården","Har godt humør og positiv energi som smitter","Gjør hverdagen litt lysere for naboene"]}
+];
+const $=i=>document.getElementById(i);
+$("cards").innerHTML=CATS.map(k=>`<div class="card">
+  <div class="medal"><span>${k.n}</span><h3>${k.t}</h3></div>
+  <p>${k.d}</p><ul>${k.c.map(x=>`<li>${x}</li>`).join("")}</ul>
+  <label for="${k.id}-navn">Jeg stemmer på</label>
+  <input type="text" id="${k.id}-navn" maxlength="80" autocomplete="off" placeholder="Fornavn og etternavn">
+  <label for="${k.id}-hvorfor">Hvorfor? (valgfritt)</label>
+  <textarea id="${k.id}-hvorfor" maxlength="600"></textarea>
+</div>`).join("");
+
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let enhet=store.get("kaaring2026-enhet");
+if(!enhet){enhet=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());store.set("kaaring2026-enhet",enhet)}
+
+const status=(t,bad)=>{$("status").textContent=t;$("status").className="status"+(bad?" bad":"")};
+const takk=()=>{
+  $("form").innerHTML='<div class="thanks"><h2>Takk for stemmen din!</h2><p>Vinnerne avsløres på gløgg- og pepperkakesamlingen lørdag 19. desember kl. 18.00. Vel møtt!</p></div>';
+  status("Du har stemt. Tusen takk!");
+};
+const stengt=()=>new Date()>=CLOSE;
+let busy=false;
+const ready=()=>{const b=$("send");if(b)b.disabled=!$("ok").checked||busy||stengt()};
+$("ok").addEventListener("change",ready);
+
+if(store.get("kaaring2026-stemt"))takk();
+else if(stengt()){status("Avstemningen er stengt. Vinnerne avsløres nå på gløgg- og pepperkakesamlingen!",true);document.querySelectorAll("#form input,#form textarea").forEach(e=>e.disabled=true)}
+
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(busy||stengt())return;
+  const data={enhet};let any=false;
+  for(const k of CATS){
+    data[k.id]=$(k.id+"-navn").value.trim().replace(/\s+/g," ");
+    data[k.id+"_hvorfor"]=$(k.id+"-hvorfor").value.trim();
+    if(data[k.id])any=true;
+  }
+  if(!any){$("msg").textContent="Skriv inn minst ett navn før du sender.";return}
+  busy=true;ready();$("msg").textContent="Sender …";
+  try{
+    const r=await fetch(SKRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+    const svar=await r.json();
+    if(svar.ok||svar.feil==="allerede"){store.set("kaaring2026-stemt","1");takk();return}
+    $("msg").textContent=svar.feil==="stengt"?"Avstemningen er stengt.":"Stemmen ble ikke lagret. Prøv igjen om litt.";
+  }catch(err){
+    $("msg").textContent="Stemmen ble ikke lagret. Sjekk nettet og prøv igjen.";
+  }
+  busy=false;ready();
+});
+}
+</script>
+</body>
+</html>
