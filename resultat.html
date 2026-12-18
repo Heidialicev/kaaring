@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Resultater – Beboerkåringen 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#1a0d12);--ink:light-dark(#2a1418,#f6ece6);--soft:light-dark(#6b5457,#c9b3b0);--card:light-dark(#fff,#26151b);--line:light-dark(#ead9d0,#3f2730);--berry:#6d1830;--berry2:light-dark(#6d1830,#e0718a);--gold:#f0b43c;--field:light-dark(#fff,#1d1015)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+header{background:var(--berry);color:#fbeee6;padding:32px 16px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:8px 0 0;color:#f3d9cf}
+main{padding:32px 16px 64px}
+.login{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:440px}
+.login h2{font-size:24px;margin-bottom:8px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input{width:100%;font:16px Figtree,sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
+button{font:700 16px Figtree,sans-serif;background:var(--berry);color:#fff;border:0;border-radius:999px;padding:12px 26px;min-height:46px;cursor:pointer;margin-top:14px}
+button.ghost{background:transparent;color:var(--berry2);border:1.5px solid var(--berry2)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#err{color:#c0392b;font-weight:600;margin-top:10px;min-height:1.4em}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.big{font:400 40px "Young Serif",serif;color:var(--berry2);line-height:1}
+.note{color:var(--soft);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:26px;color:var(--berry2);margin-bottom:6px}
+.lead{background:var(--gold);color:#2a1418;border-radius:12px;padding:12px 14px;margin:10px 0 16px;font-weight:600}
+.lead b{font:400 22px "Young Serif",serif;display:block}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2em;gap:10px;align-items:center;margin:8px 0}
+.row span{overflow-wrap:anywhere}
+.bar{height:14px;background:var(--gold);border-radius:7px;min-width:4px}
+details{margin:2px 0 10px;color:var(--soft);font-size:15px}
+summary{cursor:pointer}
+details p{margin:6px 0 6px 12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Resultater – Beboerkåringen 2026</h1>
+  <p>Bare for styret. Del ikke denne lenken eller koden med andre.</p>
+</div></header>
+
+<main class="wrap">
+  <form class="login" id="login">
+    <h2>Skriv inn styrekoden</h2>
+    <label for="kode">Kode</label>
+    <input type="password" id="kode" autocomplete="off" required>
+    <button type="submit">Vis resultater</button>
+    <div id="err" role="alert"></div>
+  </form>
+
+  <section id="res" hidden>
+    <div class="top">
+      <div><div class="big" id="total">0</div><div class="note" id="totalTxt">stemmer avgitt</div></div>
+      <div class="note" id="sist"></div>
+      <div><button type="button" id="oppdater">Oppdater</button> <button type="button" class="ghost" id="loggut">Logg ut</button></div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="note" style="margin-top:24px">Navn er slått sammen uavhengig av store og små bokstaver og ekstra mellomrom. Navn som er skrevet ulikt, for eksempel «Kari» og «Kari Nordmann», telles hver for seg. Siden oppdaterer seg selv hvert minutt.</p>
+  </section>
+</main>
+
+<script>
+{
+const URL_="https://script.google.com/macros/s/AKfycby2TAN0YWVxNtyW8DCxjijmePlO7_sJT_SOw8S5uOD9OXitasoINf8B9cvazCYwWuQE/exec";
+const CATS=[["nabo","nh","Årets nabo"],["ildsjel","ih","Årets ildsjel"],["smil","sh","Årets smil"]];
+const $=i=>document.getElementById(i);
+const st={get(){try{return sessionStorage.getItem("kaaring-kode")}catch(e){return null}},set(v){try{v?sessionStorage.setItem("kaaring-kode",v):sessionStorage.removeItem("kaaring-kode")}catch(e){}}};
+let kode=st.get(),timer=null;
+
+const pen=s=>s.trim().replace(/\s+/g," ").toLowerCase().replace(/(^|[\s-])(\S)/g,(m,a,b)=>a+b.toUpperCase());
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+
+async function hent(){
+  try{
+    const r=await fetch(URL_+"?kode="+encodeURIComponent(kode));
+    const d=await r.json();
+    if(!d.ok){st.set(null);kode=null;vis(false);$("err").textContent="Feil kode. Prøv igjen.";return}
+    st.set(kode);vis(true);tegn(d.stemmer);
+  }catch(e){$("err").textContent="Fikk ikke hentet resultatene. Sjekk nettet og prøv igjen.";$("sist").textContent="Kunne ikke oppdatere akkurat nå."}
+}
+function vis(inn){
+  $("login").hidden=inn;$("res").hidden=!inn;
+  clearInterval(timer);if(inn)timer=setInterval(hent,60000);
+}
+function tegn(stemmer){
+  $("total").textContent=stemmer.length;
+  $("totalTxt").textContent=stemmer.length===1?"stemme avgitt":"stemmer avgitt";
+  $("sist").textContent="Sist oppdatert kl. "+new Date().toLocaleTimeString("no-NO",{hour:"2-digit",minute:"2-digit"});
+  const box=$("cards");box.textContent="";
+  for(const [k,h,t] of CATS){
+    const m=new Map();
+    for(const s of stemmer){const n=(s[k]||"").trim();if(!n)continue;const key=pen(n);if(!m.has(key))m.set(key,{n:0,r:[]});const o=m.get(key);o.n++;if((s[h]||"").trim())o.r.push(s[h].trim())}
+    const list=[...m.entries()].sort((a,b)=>b[1].n-a[1].n);
+    const card=el("div","card");card.append(el("h3",null,t));
+    if(!list.length){card.append(el("p","note","Ingen stemmer ennå."))}
+    else{
+      const top=list.filter(x=>x[1].n===list[0][1].n);
+      const lead=el("div","lead");lead.append(el("span",null,top.length>1?"Delt ledelse":"Leder nå"));
+      lead.append(el("b",null,top.map(x=>x[0]).join(" og ")+" – "+list[0][1].n+(list[0][1].n===1?" stemme":" stemmer")));
+      card.append(lead);
+      const max=list[0][1].n;
+      for(const [navn,o] of list){
+        const row=el("div","row");const bw=el("div");const bar=el("div","bar");bar.style.width=(o.n/max*100)+"%";bw.append(bar);
+        row.append(el("span",null,navn),bw,el("strong",null,o.n));card.append(row);
+        if(o.r.length){const d=el("details");d.append(el("summary",null,"Begrunnelser ("+o.r.length+")"));for(const x of o.r)d.append(el("p",null,"«"+x+"»"));card.append(d)}
+      }
+    }
+    box.append(card);
+  }
+}
+$("login").addEventListener("submit",e=>{e.preventDefault();$("err").textContent="";kode=$("kode").value.trim();if(kode)hent()});
+$("oppdater").addEventListener("click",hent);
+$("loggut").addEventListener("click",()=>{st.set(null);kode=null;$("kode").value="";vis(false)});
+if(kode)hent();
+}
+</script>
+</body>
+</html>
